@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend Pookie? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', cursive;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart-bg {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: float 10s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(10deg);
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #ff1493;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #ff69b4;
+            margin: 20px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .buttons {
+            margin-top: 40px;
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #ddd, #ccc);
+            color: #666;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        #noBtn.moving {
+            position: absolute;
+        }
+
+        .celebration {
+            display: none;
+            animation: celebrate 1s ease;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .celebration.active {
+            display: block;
+        }
+
+        .celebration-text {
+            font-size: 2em;
+            color: #ff1493;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .ring {
+            font-size: 5em;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1s ease infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="gameContent">
+            <div class="pookie-gif">
+                <img src="pookie.gif" alt="I love you pookie" style="width: 200px; margin-bottom: 20px; border-radius: 20px;">
+            </div>
+            <h1>💕 Shrushti, My Pookie! 💕</h1>
+            <div class="question">
+                Will you be my girlfriend, pookie? 🥺💖<br>
+                Do you love me? 👉👈
+            </div>
+            <div class="message" id="message"></div>
+            <div class="buttons" id="buttonContainer">
+                <button id="yesBtn">YES! 💖</button>
+                <button id="noBtn">No 😢</button>
+            </div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <div class="pookie-gif">
+                <img src="pookie.gif" alt="I love you pookie" style="width: 250px; margin-bottom: 20px; border-radius: 20px;">
+            </div>
+            <div class="ring">💕💖💕</div>
+            <div class="celebration-text">
+                <span class="sparkle">✨</span> YAAAAY SHRUSHTI! <span class="sparkle">✨</span><br>
+                I LOVE YOU SO MUCH! 💕💕💕<br>
+                You're my forever pookie! 🥰<br>
+                You're officially my girlfriend now! 💖✨<br>
+                <span class="sparkle">✨</span> This is the start of our beautiful journey! <span class="sparkle">✨</span><br>
+                💕 Me + Shrushti = Forever 💕
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const gameContent = document.getElementById('gameContent');
+        const celebration = document.getElementById('celebration');
+        const buttonContainer = document.getElementById('buttonContainer');
+
+        const messages = [
+            "Hehe 😝 pls pls say again pookie 🥺💞",
+            "Awww come on baby! 🥺 Just say yes pookie! 💕✨",
+            "Last chance pookie 😳👉👈 Pretty please? 🥺💖"
+        ];
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💝', '💞'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        yesBtn.addEventListener('click', function() {
+            gameContent.style.display = 'none';
+            celebration.classList.add('active');
+            
+            // Create confetti effect
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = ['💕', '💖', '💗', '✨', '💍', '🎉'][Math.floor(Math.random() * 6)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = '30px';
+                    confetti.style.animation = 'float 3s ease-in forwards';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        });
+
+        noBtn.addEventListener('click', function(e) {
+            noClickCount++;
+            
+            if (noClickCount <= 3) {
+                message.textContent = messages[noClickCount - 1];
+                message.style.animation = 'none';
+                setTimeout(() => {
+                    message.style.animation = 'bounce 0.5s ease';
+                }, 10);
+            }
+            
+            if (noClickCount >= 4) {
+                e.preventDefault();
+                moveNoButton();
+            }
+        });
+
+        function moveNoButton() {
+            noBtn.classList.add('moving');
+            
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Get button dimensions
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calculate safe boundaries (with some padding from edges)
+            const padding = 20;
+            const maxX = viewportWidth - btnWidth - padding;
+            const maxY = viewportHeight - btnHeight - padding;
+            
+            // Generate random position within safe boundaries
+            const randomX = padding + Math.random() * (maxX - padding);
+            const randomY = padding + Math.random() * (maxY - padding);
+            
+            // Apply position relative to viewport
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            message.textContent = "Nice try pookie! 😆💕 The NO button is running away! 🏃‍♂️✨";
+        }
+
+        // Make the NO button run away on hover after 4 clicks
+        noBtn.addEventListener('mouseenter', function() {
+            if (noClickCount >= 4) {
+                moveNoButton();
+            }
+        });
+    </script>
+</body>
+</html>
